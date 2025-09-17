@@ -38,7 +38,7 @@ export default function Sidebar() {
   return (
     <div className="hidden lg:flex lg:flex-shrink-0">
       <div className="flex flex-col w-64">
-        <div className="flex flex-col flex-grow bg-gray-900 border-r border-gray-800 pt-5 pb-4 overflow-y-auto">
+        <div className="flex flex-col flex-grow bg-white border-r border-gray-200 pt-5 pb-4 overflow-y-auto">
           <nav className="mt-5 flex-1 px-2 space-y-1">
             {navigation.map((item) => (
               <a
@@ -46,14 +46,14 @@ export default function Sidebar() {
                 href={item.href}
                 className={classNames(
                   item.current
-                    ? 'bg-purple-900 text-white'
-                    : 'text-gray-300 hover:bg-gray-700 hover:text-white',
+                    ? 'bg-blue-50 text-blue-700 border-r-2 border-blue-700'
+                    : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900',
                   'group flex items-center px-2 py-2 text-sm font-medium rounded-md'
                 )}
               >
                 <item.icon
                   className={classNames(
-                    item.current ? 'text-purple-300' : 'text-gray-400 group-hover:text-gray-300',
+                    item.current ? 'text-blue-600' : 'text-gray-400 group-hover:text-gray-600',
                     'mr-3 flex-shrink-0 h-6 w-6'
                   )}
                   aria-hidden="true"
@@ -72,7 +72,7 @@ export default function Sidebar() {
                 <a
                   key={genre}
                   href={`/genre/${genre.toLowerCase().replace(' ', '-')}`}
-                  className="group flex items-center px-3 py-2 text-sm font-medium text-gray-300 rounded-md hover:text-white hover:bg-gray-700"
+                  className="group flex items-center px-3 py-2 text-sm font-medium text-gray-600 rounded-md hover:text-gray-900 hover:bg-gray-50"
                 >
                   {genre}
                 </a>

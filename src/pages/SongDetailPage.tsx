@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import {
   PlayIcon,
   PauseIcon,
@@ -11,7 +12,6 @@ import {
   ArrowDownIcon
 } from '@heroicons/react/24/outline';
 import { HeartIcon as HeartSolidIcon } from '@heroicons/react/24/solid';
-import TradingModal from '../components/UI/TradingModal';
 
 interface SongData {
   id: string;
@@ -70,9 +70,9 @@ const recentTrades = [
 ];
 
 export default function SongDetailPage() {
+  const navigate = useNavigate();
   const [isPlaying, setIsPlaying] = useState(false);
   const [isLiked, setIsLiked] = useState(false);
-  const [isTradingModalOpen, setIsTradingModalOpen] = useState(false);
   const [activeTimeframe, setActiveTimeframe] = useState('24H');
 
   const timeframes = ['1H', '24H', '7D', '30D', '1Y'];
@@ -84,7 +84,7 @@ export default function SongDetailPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-950 text-white">
+    <div className="min-h-screen bg-white text-gray-900">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Header Section */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
@@ -118,16 +118,16 @@ export default function SongDetailPage() {
               </div>
               
               <div>
-                <h1 className="text-4xl font-bold mb-2">{songData.title}</h1>
-                <p className="text-xl text-gray-300 mb-1">by {songData.artist}</p>
-                <p className="text-gray-400">{songData.album}</p>
+                <h1 className="text-4xl font-bold mb-2 text-gray-900">{songData.title}</h1>
+                <p className="text-xl text-gray-600 mb-1">by {songData.artist}</p>
+                <p className="text-gray-500">{songData.album}</p>
               </div>
 
-              <p className="text-gray-300 leading-relaxed">
+              <p className="text-gray-700 leading-relaxed">
                 {songData.description}
               </p>
 
-              <div className="flex items-center space-x-4 text-sm text-gray-400">
+              <div className="flex items-center space-x-4 text-sm text-gray-500">
                 <div className="flex items-center space-x-1">
                   <CalendarIcon className="h-4 w-4" />
                   <span>{new Date(songData.releaseDate).toLocaleDateString()}</span>
@@ -154,8 +154,8 @@ export default function SongDetailPage() {
                   )}
                   <span className="text-sm">Like</span>
                 </button>
-                
-                <button className="flex items-center space-x-2 text-gray-400 hover:text-white transition-colors">
+
+                <button className="flex items-center space-x-2 text-gray-400 hover:text-gray-600 transition-colors">
                   <ShareIcon className="h-5 w-5" />
                   <span className="text-sm">Share</span>
                 </button>
@@ -164,11 +164,11 @@ export default function SongDetailPage() {
           </div>
 
           {/* Trading Panel */}
-          <div className="bg-gray-900 rounded-xl p-6 border border-gray-800">
+          <div className="bg-white rounded-xl p-6 border border-gray-200 shadow-sm">
             <div className="mb-6">
               <div className="flex items-baseline space-x-3 mb-2">
-                <span className="text-3xl font-bold">${songData.tokenPrice.toFixed(2)}</span>
-                <div className={`flex items-center space-x-1 ${songData.priceChange24h >= 0 ? 'text-green-500' : 'text-red-500'}`}>
+                <span className="text-3xl font-bold text-gray-900">${songData.tokenPrice.toFixed(2)}</span>
+                <div className={`flex items-center space-x-1 ${songData.priceChange24h >= 0 ? 'text-green-600' : 'text-red-600'}`}>
                   {songData.priceChange24h >= 0 ? (
                     <ArrowUpIcon className="h-4 w-4" />
                   ) : (
@@ -179,19 +179,19 @@ export default function SongDetailPage() {
                   </span>
                 </div>
               </div>
-              <p className="text-gray-400 text-sm">24h Volume: ${formatNumber(songData.tradeVolume)}</p>
+              <p className="text-gray-600 text-sm">24h Volume: ${formatNumber(songData.tradeVolume)}</p>
             </div>
 
             <div className="grid grid-cols-2 gap-4 mb-6">
               <button
-                onClick={() => setIsTradingModalOpen(true)}
-                className="bg-green-600 hover:bg-green-700 text-white py-3 px-4 rounded-lg font-medium transition-colors"
+                onClick={() => navigate(`/coin/${songData.id}`)}
+                className="bg-blue-600 hover:bg-blue-700 text-white py-3 px-4 rounded-lg font-medium transition-colors"
               >
                 Buy Tokens
               </button>
               <button
-                onClick={() => setIsTradingModalOpen(true)}
-                className="bg-red-600 hover:bg-red-700 text-white py-3 px-4 rounded-lg font-medium transition-colors"
+                onClick={() => navigate(`/coin/${songData.id}`)}
+                className="bg-gray-600 hover:bg-gray-700 text-white py-3 px-4 rounded-lg font-medium transition-colors"
               >
                 Sell Tokens
               </button>
@@ -199,20 +199,20 @@ export default function SongDetailPage() {
 
             <div className="space-y-3 text-sm">
               <div className="flex justify-between">
-                <span className="text-gray-400">Market Cap</span>
-                <span className="text-white">${formatNumber(songData.totalSupply * songData.tokenPrice)}</span>
+                <span className="text-gray-600">Market Cap</span>
+                <span className="text-gray-900 font-medium">${formatNumber(songData.totalSupply * songData.tokenPrice)}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-gray-400">Total Supply</span>
-                <span className="text-white">{formatNumber(songData.totalSupply)}</span>
+                <span className="text-gray-600">Total Supply</span>
+                <span className="text-gray-900 font-medium">{formatNumber(songData.totalSupply)}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-gray-400">Circulating Supply</span>
-                <span className="text-white">{formatNumber(songData.circulatingSupply)}</span>
+                <span className="text-gray-600">Circulating Supply</span>
+                <span className="text-gray-900 font-medium">{formatNumber(songData.circulatingSupply)}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-gray-400">Holders</span>
-                <span className="text-white">{songData.holders}</span>
+                <span className="text-gray-600">Holders</span>
+                <span className="text-gray-900 font-medium">{songData.holders}</span>
               </div>
             </div>
           </div>
@@ -221,18 +221,18 @@ export default function SongDetailPage() {
         {/* Charts and Trading Activity */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {/* Price Chart */}
-          <div className="lg:col-span-2 bg-gray-900 rounded-xl p-6 border border-gray-800">
+          <div className="lg:col-span-2 bg-white rounded-xl p-6 border border-gray-200 shadow-sm">
             <div className="flex items-center justify-between mb-6">
-              <h3 className="text-xl font-bold">Price Chart</h3>
-              <div className="flex space-x-1 bg-gray-800 rounded-lg p-1">
+              <h3 className="text-xl font-bold text-gray-900">Price Chart</h3>
+              <div className="flex space-x-1 bg-gray-100 rounded-lg p-1">
                 {timeframes.map((timeframe) => (
                   <button
                     key={timeframe}
                     onClick={() => setActiveTimeframe(timeframe)}
                     className={`px-3 py-1 rounded text-sm transition-colors ${
                       activeTimeframe === timeframe
-                        ? 'bg-purple-600 text-white'
-                        : 'text-gray-400 hover:text-white'
+                        ? 'bg-blue-600 text-white'
+                        : 'text-gray-600 hover:text-gray-900'
                     }`}
                   >
                     {timeframe}
@@ -242,12 +242,12 @@ export default function SongDetailPage() {
             </div>
 
             {/* Simple Chart Placeholder */}
-            <div className="h-64 bg-gray-800 rounded-lg p-4">
+            <div className="h-64 bg-gray-50 rounded-lg p-4 border border-gray-200">
               <div className="h-full flex items-end space-x-2">
                 {priceHistory.map((point, index) => (
                   <div
                     key={index}
-                    className="flex-1 bg-purple-600 rounded-t"
+                    className="flex-1 bg-blue-600 rounded-t"
                     style={{
                       height: `${(point.price / 15) * 100}%`
                     }}
@@ -258,21 +258,21 @@ export default function SongDetailPage() {
           </div>
 
           {/* Recent Trades */}
-          <div className="bg-gray-900 rounded-xl p-6 border border-gray-800">
-            <h3 className="text-xl font-bold mb-6">Recent Trades</h3>
+          <div className="bg-white rounded-xl p-6 border border-gray-200 shadow-sm">
+            <h3 className="text-xl font-bold text-gray-900 mb-6">Recent Trades</h3>
             <div className="space-y-3">
               {recentTrades.map((trade, index) => (
-                <div key={index} className="flex items-center justify-between p-3 bg-gray-800 rounded-lg">
+                <div key={index} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg border border-gray-100">
                   <div className="flex items-center space-x-3">
                     <div className={`w-2 h-2 rounded-full ${trade.type === 'buy' ? 'bg-green-500' : 'bg-red-500'}`} />
                     <div>
-                      <p className="text-sm font-medium text-white">{trade.amount} tokens</p>
-                      <p className="text-xs text-gray-400">{trade.user}</p>
+                      <p className="text-sm font-medium text-gray-900">{trade.amount} tokens</p>
+                      <p className="text-xs text-gray-500">{trade.user}</p>
                     </div>
                   </div>
                   <div className="text-right">
-                    <p className="text-sm font-medium text-white">${trade.price}</p>
-                    <p className="text-xs text-gray-400">{trade.time}</p>
+                    <p className="text-sm font-medium text-gray-900">${trade.price}</p>
+                    <p className="text-xs text-gray-500">{trade.time}</p>
                   </div>
                 </div>
               ))}
@@ -280,15 +280,6 @@ export default function SongDetailPage() {
           </div>
         </div>
       </div>
-
-      {/* Trading Modal */}
-      <TradingModal
-        isOpen={isTradingModalOpen}
-        onClose={() => setIsTradingModalOpen(false)}
-        song={songData}
-        userBalance={1000}
-        userTokens={25}
-      />
     </div>
   );
 }

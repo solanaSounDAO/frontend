@@ -1,6 +1,7 @@
 import React from 'react';
 import { PlayIcon, PauseIcon, HeartIcon, ShareIcon } from '@heroicons/react/24/outline';
 import { HeartIcon as HeartSolidIcon } from '@heroicons/react/24/solid';
+import AnimatedNumber from './AnimatedNumber';
 
 interface SongData {
   id: string;
@@ -43,7 +44,7 @@ export default function SongCard({
   };
 
   return (
-    <div className="bg-gray-900 rounded-lg overflow-hidden hover:bg-gray-800 transition-colors cursor-pointer group">
+    <div className="bg-white rounded-lg overflow-hidden hover:bg-gray-50 transition-all duration-300 ease-out cursor-pointer group border border-gray-200 shadow-sm hover:shadow-xl hover:-translate-y-2 hover:scale-[1.02] relative z-10">
       <div className="relative" onClick={onClick}>
         <img
           src={song.coverUrl}
@@ -56,7 +57,7 @@ export default function SongCard({
               e.stopPropagation();
               onPlay();
             }}
-            className="bg-purple-600 hover:bg-purple-700 rounded-full p-3 transform scale-90 group-hover:scale-100 transition-transform"
+            className={`bg-blue-600 hover:bg-blue-700 rounded-full p-3 transform scale-90 group-hover:scale-100 transition-all duration-300 ease-out hover:scale-110 active:scale-95 ${isPlaying ? 'animate-pulse ring-4 ring-blue-300' : ''}`}
           >
             {isPlaying ? (
               <PauseIcon className="h-6 w-6 text-white" />
@@ -65,7 +66,7 @@ export default function SongCard({
             )}
           </button>
         </div>
-        
+
         {/* Genre badge */}
         <div className="absolute top-2 left-2">
           <span className="bg-black bg-opacity-70 text-white text-xs px-2 py-1 rounded">
@@ -77,11 +78,11 @@ export default function SongCard({
       <div className="p-4" onClick={onClick}>
         <div className="flex items-start justify-between">
           <div className="flex-1 min-w-0">
-            <h3 className="text-white font-semibold truncate">{song.title}</h3>
-            <p className="text-gray-400 text-sm truncate">{song.artist}</p>
+            <h3 className="text-gray-900 font-semibold truncate">{song.title}</h3>
+            <p className="text-gray-600 text-sm truncate">{song.artist}</p>
             <p className="text-gray-500 text-xs mt-1">{song.album}</p>
           </div>
-          
+
           <div className="flex items-center space-x-2 ml-2">
             <button
               onClick={(e) => {
@@ -101,7 +102,7 @@ export default function SongCard({
                 e.stopPropagation();
                 onShare();
               }}
-              className="text-gray-400 hover:text-white transition-colors"
+              className="text-gray-400 hover:text-gray-600 transition-colors"
             >
               <ShareIcon className="h-5 w-5" />
             </button>
@@ -112,14 +113,24 @@ export default function SongCard({
         <div className="mt-3 grid grid-cols-2 gap-2 text-xs">
           <div>
             <p className="text-gray-500">Streams</p>
-            <p className="text-white font-medium">{formatNumber(song.streams)}</p>
+            <p className="text-gray-900 font-medium">{formatNumber(song.streams)}</p>
           </div>
           <div>
             <p className="text-gray-500">Token Price</p>
             <div className="flex items-center space-x-1">
-              <p className="text-white font-medium">${song.tokenPrice.toFixed(2)}</p>
-              <span className={`text-xs ${song.priceChange24h >= 0 ? 'text-green-500' : 'text-red-500'}`}>
-                {song.priceChange24h >= 0 ? '+' : ''}{song.priceChange24h.toFixed(1)}%
+              <AnimatedNumber
+                value={song.tokenPrice}
+                prefix="$"
+                decimals={2}
+                className="text-gray-900 font-medium"
+              />
+              <span className={`text-xs transition-colors duration-300 ${song.priceChange24h >= 0 ? 'text-green-600' : 'text-red-600'}`}>
+                <AnimatedNumber
+                  value={song.priceChange24h}
+                  prefix={song.priceChange24h >= 0 ? '+' : ''}
+                  suffix="%"
+                  decimals={1}
+                />
               </span>
             </div>
           </div>
@@ -128,7 +139,12 @@ export default function SongCard({
         {/* Trade Volume */}
         <div className="mt-2">
           <p className="text-gray-500 text-xs">24h Volume</p>
-          <p className="text-purple-400 font-medium text-sm">${formatNumber(song.tradeVolume)}</p>
+          <AnimatedNumber
+            value={song.tradeVolume}
+            prefix="$"
+            decimals={0}
+            className="text-blue-600 font-medium text-sm"
+          />
         </div>
       </div>
     </div>

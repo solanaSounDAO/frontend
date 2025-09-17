@@ -4,7 +4,8 @@ import Layout from './components/Layout/Layout';
 import MainPage from './pages/MainPage';
 import SongDetailPage from './pages/SongDetailPage';
 import TradingPage from './pages/TradingPage';
-import UserProfilePage from './pages/UserProfilePage';
+import CoinTradingPage from './pages/CoinTradingPage';
+import EnhancedUserProfilePage from './pages/EnhancedUserProfilePage';
 import CreateMusicPage from './pages/CreateMusicPage';
 
 interface User {
@@ -34,7 +35,8 @@ function App() {
           <Route path="/" element={<MainPage />} />
           <Route path="/song/:id" element={<SongDetailPage />} />
           <Route path="/trading" element={<TradingPage />} />
-          <Route path="/profile" element={<UserProfilePage />} />
+          <Route path="/coin/:id" element={<CoinTradingPage />} />
+          <Route path="/profile" element={<EnhancedUserProfilePage />} />
           <Route path="/charts" element={<TradingPage />} />
           <Route path="/trending" element={<MainPage />} />
           <Route path="/new" element={<MainPage />} />
