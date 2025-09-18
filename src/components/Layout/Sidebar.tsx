@@ -1,4 +1,5 @@
 import React from 'react';
+import { useLocation } from 'react-router-dom';
 import {
   HomeIcon,
   ChartBarIcon,
@@ -10,13 +11,13 @@ import {
 } from '@heroicons/react/24/outline';
 
 const navigation = [
-  { name: 'Discover', href: '/', icon: HomeIcon, current: true },
-  { name: 'Top Charts', href: '/charts', icon: TrophyIcon, current: false },
-  { name: 'Trending', href: '/trending', icon: FireIcon, current: false },
-  { name: 'New Releases', href: '/new', icon: ClockIcon, current: false },
-  { name: 'Trading', href: '/trading', icon: ChartBarIcon, current: false },
-  { name: 'Artists', href: '/artists', icon: UserGroupIcon, current: false },
-  { name: 'Create Music', href: '/create', icon: RocketLaunchIcon, current: false },
+  { name: 'Discover', href: '/', icon: HomeIcon },
+  { name: 'Top Charts', href: '/charts', icon: TrophyIcon },
+  { name: 'Trending', href: '/trending', icon: FireIcon },
+  { name: 'New Releases', href: '/new', icon: ClockIcon },
+  { name: 'Trading', href: '/trading', icon: ChartBarIcon },
+  { name: 'Artists', href: '/artists', icon: UserGroupIcon },
+  { name: 'Create Music', href: '/create', icon: RocketLaunchIcon },
 ];
 
 const genres = [
@@ -35,32 +36,37 @@ function classNames(...classes: string[]) {
 }
 
 export default function Sidebar() {
+  const location = useLocation();
+
   return (
     <div className="hidden lg:flex lg:flex-shrink-0">
       <div className="flex flex-col w-64">
         <div className="flex flex-col flex-grow bg-white border-r border-gray-200 pt-5 pb-4 overflow-y-auto">
           <nav className="mt-5 flex-1 px-2 space-y-1">
-            {navigation.map((item) => (
-              <a
-                key={item.name}
-                href={item.href}
-                className={classNames(
-                  item.current
-                    ? 'bg-blue-50 text-blue-700 border-r-2 border-blue-700'
-                    : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900',
-                  'group flex items-center px-2 py-2 text-sm font-medium rounded-md'
-                )}
-              >
-                <item.icon
+            {navigation.map((item) => {
+              const isActive = location.pathname === item.href;
+              return (
+                <a
+                  key={item.name}
+                  href={item.href}
                   className={classNames(
-                    item.current ? 'text-blue-600' : 'text-gray-400 group-hover:text-gray-600',
-                    'mr-3 flex-shrink-0 h-6 w-6'
+                    isActive
+                      ? 'bg-blue-50 text-blue-700 border-r-2 border-blue-700'
+                      : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900',
+                    'group flex items-center px-2 py-2 text-sm font-medium rounded-md'
                   )}
-                  aria-hidden="true"
-                />
-                {item.name}
-              </a>
-            ))}
+                >
+                  <item.icon
+                    className={classNames(
+                      isActive ? 'text-blue-600' : 'text-gray-400 group-hover:text-gray-600',
+                      'mr-3 flex-shrink-0 h-6 w-6'
+                    )}
+                    aria-hidden="true"
+                  />
+                  {item.name}
+                </a>
+              );
+            })}
           </nav>
 
           <div className="mt-8 px-3">

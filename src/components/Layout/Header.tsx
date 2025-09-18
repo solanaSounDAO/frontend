@@ -34,9 +34,16 @@ export default function Header({ user, onWalletConnect }: HeaderProps) {
           {/* Logo */}
           <div className="flex items-center">
             <div className="flex-shrink-0">
-              <h1 className="text-xl font-bold text-gray-900">
-                <span className="text-blue-600">Sound</span>ao
-              </h1>
+              <a href="/" className="flex items-center space-x-2">
+                <img
+                  src="/soundao.svg"
+                  alt="Soundao"
+                  className="h-12 w-auto"
+                />
+                <h1 className="text-xl font-bold text-gray-900">
+                  <span className="text-blue-600">Sound</span>ao
+                </h1>
+              </a>
             </div>
           </div>
 

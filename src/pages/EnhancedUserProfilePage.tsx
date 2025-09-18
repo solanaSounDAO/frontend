@@ -418,7 +418,7 @@ export default function EnhancedUserProfilePage() {
           <div>
             {/* Token Portfolio Tab */}
             {selectedTab === 0 && (
-              <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
+              <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden z-10 relative">
                 <div className="p-6 border-b border-gray-200">
                   <h3 className="text-xl font-bold text-gray-900">Token Portfolio</h3>
                   <p className="text-gray-600 text-sm mt-1">Your music token investments and performance</p>
